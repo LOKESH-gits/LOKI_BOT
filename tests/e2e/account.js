@@ -1,0 +1,21 @@
+const { chromium } = require('playwright'); const U='http://localhost:3111/app.html#/';
+(async () => { const b = await chromium.launch(); const errs=[];
+ const email='lokesh'+Date.now()+'@example.com';
+ let p = await (await b.newContext({viewport:{width:1360,height:860},colorScheme:'dark'})).newPage(); p.on('pageerror',e=>errs.push(e.message));
+ await p.goto(U+'auth'); await p.waitForTimeout(800);
+ await p.click('#sw'); await p.waitForTimeout(300);
+ await p.fill('#ae',email); await p.fill('#ap','Str0ng-pass-123');
+ const extra = await p.$('#an'); if (extra) await extra.fill('Lokesh');
+ await p.click('form button[type=submit], form .primary'); await p.waitForTimeout(1500);
+ console.log('after register hash:', await p.evaluate(()=>location.hash), '| storage:', (await p.innerText('body')).match(/Storage: [^\n]*/)?.[0]);
+ await p.goto(U+'chat'); await p.waitForTimeout(700); await p.fill('#inp','Explain hashing'); await p.click('#sendBtn'); await p.waitForFunction(()=>document.querySelector('#msgs').innerText.length>150,null,{timeout:8000}); await p.waitForTimeout(1500);
+ const p2 = await (await b.newContext({viewport:{width:1360,height:860}})).newPage(); await p2.goto(U+'auth'); await p2.waitForTimeout(800);
+ await p2.fill('#ae',email); await p2.fill('#ap','Str0ng-pass-123'); await p2.click('form button[type=submit], form .primary'); await p2.waitForTimeout(1500);
+ await p2.goto(U+'chat'); await p2.waitForTimeout(1200);
+ console.log('chat visible in fresh browser:', /Explain hashing/.test(await p2.innerText('body')));
+ await p2.fill('#ap','x').catch(()=>{}); 
+ // wrong password
+ const p3 = await (await b.newContext()).newPage(); await p3.goto(U+'auth'); await p3.waitForTimeout(700); await p3.fill('#ae',email); await p3.fill('#ap','wrongpass999'); await p3.click('form button[type=submit], form .primary'); await p3.waitForTimeout(1000);
+ console.log('wrong pw rejected:', /invalid|incorrect|wrong/i.test(await p3.innerText('body')));
+ await p.screenshot({path:'/tmp/f_acct.png'});
+ await b.close(); console.log('ERR', errs.join('|')||'none'); })();

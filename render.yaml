@@ -1,0 +1,38 @@
+# Render blueprint for LOKI_BOT by LOKESH B
+services:
+  - type: web
+    name: loki-bot
+    runtime: node
+    plan: starter            # a persistent disk requires a paid instance
+    buildCommand: echo "no build step"
+    startCommand: node server.js
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.13.0
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /var/data/loki_bot.db
+      - key: AI_PROVIDER      # openai | groq | gemini | openrouter | ollama | anthropic | custom
+        sync: false
+      - key: AI_API_KEY       # set in the Render dashboard, never commit it
+        sync: false
+      - key: AI_MODEL
+        sync: false
+      - key: AI_VISION
+        sync: false
+      - key: SEARCH_PROVIDER   # tavily | brave | searxng | duckduckgo
+        sync: false
+      - key: SEARCH_API_KEY
+        sync: false
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: TRUST_PROXY
+        value: "true"
+    disk:
+      name: loki-data
+      mountPath: /var/data
+      sizeGB: 1

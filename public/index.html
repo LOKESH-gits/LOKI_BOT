@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LOKI_BOT by LOKESH B — Your Intelligence. Amplified.</title>
+<meta name="description" content="LOKI_BOT: one intelligent workspace to learn, create, analyze and achieve more. AI chat, study assistant, document summarizer, quiz lab, career intelligence and content studio. By LOKESH B.">
+<meta name="theme-color" content="#04050d">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&family=Space+Grotesk:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header class="lnav" id="lnav">
+  <div class="inner">
+    <span id="brandSlot"></span>
+    <button class="btn ghost icon burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="lmenu"></button>
+    <nav id="lmenu" aria-label="Primary">
+      <a class="l" href="#features">Features</a><a class="l" href="#workflow">Workflow</a><a class="l" href="#ai">AI</a><a class="l" href="#security">Security</a>
+      <button class="btn ghost icon" id="lTheme" aria-label="Switch theme"><span data-theme-icon></span></button>
+      <a class="btn primary" href="app.html#/dashboard">Launch app</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap g">
+      <div>
+        <div class="eyebrow rv"><b>&lt;LB/&gt;</b> LOKESH B · INTELLECT AI</div>
+        <h1 class="rv d1"><span id="h1a">Your Intelligence.</span><br><span class="grad-text" id="h1b">Amplified.</span></h1>
+        <p class="sub rv d2">One intelligent workspace to learn, create, analyze and achieve more.</p>
+        <div class="ctas rv d3"><a class="btn primary lg" href="app.html#/dashboard" id="cta1">Launch LOKI_BOT</a><a class="btn lg" href="#preview" id="cta2">Try the live preview</a></div>
+        <div class="trust rv d3" id="trust"></div>
+      </div>
+      <div class="stage rv d2" id="preview">
+        <div class="core" aria-hidden="true"><div class="ring2"><i class="node"></i></div><div class="ring2 r2"><i class="node"></i></div><div class="orb2"></div></div>
+        <div class="floaty f1" id="fl1"></div><div class="floaty f2" id="fl2"></div><div class="floaty f3" id="fl3"></div>
+        <div class="card preview glow-card" id="pv">
+          <div class="pv-bar"><i></i><i></i><i></i><div class="seg" role="tablist" aria-label="Preview"><button aria-pressed="true" data-pv="chat">Chat</button><button aria-pressed="false" data-pv="quiz">Quiz</button><button aria-pressed="false" data-pv="sum">Summary</button></div></div>
+          <div class="pv-body" id="pvBody" aria-live="polite"></div>
+          <div class="pv-in" id="pvIn"><input class="in" id="pvQ" placeholder="Ask anything… try “Explain recursion”" aria-label="Ask the preview"><button class="btn primary icon" id="pvGo" aria-label="Send"></button></div>
+          <div class="pv-note">This preview runs LOKI_BOT's local <b>demo engine</b> in your browser. It is rule-based, not a live AI model.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marq" aria-hidden="true"><div class="tr" id="marq"></div></div>
+
+  <section class="s" id="features"><div class="wrap">
+    <div class="sh rv"><span class="kick">Seven tools · one workspace</span><h2>Everything you need to <span class="grad-text">think faster</span></h2><p>Each tool is fully working: validated inputs, loading and error states, copy and export, and saved history. Live features need your own AI key; demo mode is labelled.</p></div>
+    <div class="fgrid" id="fgrid"></div>
+  </div></section>
+
+  <section class="s" id="workflow"><div class="wrap">
+    <div class="sh rv"><span class="kick">How it works</span><h2>From question to <span class="grad-text">mastery</span></h2><p>A single loop that connects learning, practice and creation.</p></div>
+    <div class="flow" id="flow"></div>
+  </div></section>
+
+  <section class="s" id="ai"><div class="wrap">
+    <div class="sh rv"><span class="kick">AI capabilities</span><h2>Bring your own AI, or run <span class="grad-text">demo mode</span></h2><p>A provider-independent backend: OpenAI-compatible APIs (OpenAI, Groq, Gemini, OpenRouter, Ollama, custom) and Anthropic, with web search through Tavily, Brave, SearXNG or keyless DuckDuckGo. With no key, a clearly-labelled local demo engine keeps every tool usable.</p></div>
+    <div class="caps" id="caps"></div>
+    <div class="chips rv" id="chips"></div>
+  </div></section>
+
+  <section class="s" id="security"><div class="wrap">
+    <div class="sh rv"><span class="kick">Security &amp; privacy</span><h2>Built to be <span class="grad-text">trusted</span></h2><p>The API key never reaches your browser, and uploaded documents are never stored.</p></div>
+    <div class="sec-g" id="secg"></div>
+  </div></section>
+
+  <section class="s" style="padding-top:20px"><div class="wrap"><div class="cta rv">
+    <span class="lb-tag">&lt;LB/&gt; LOKESH B</span>
+    <h2 style="margin-top:16px">Think Beyond. Learn Smarter.<br><span class="grad-text">Create Without Limits.</span></h2>
+    <p style="color:var(--tx2);max-width:50ch;margin:0 auto 26px">Open the workspace and ask your first question. No sign-up needed: data stays in your browser until you choose to create an account.</p>
+    <a class="btn primary lg" href="app.html#/dashboard">Launch LOKI_BOT</a>
+  </div></div></section>
+</main>
+
+<footer class="lf"><div class="wrap">
+  <div class="cols"><div><span id="footBrand"></span><p style="margin-top:14px">LOKI_BOT: an AI-powered learning and productivity workspace. Designed and engineered by LOKESH B.</p></div>
+  <div class="links"><a href="#features">Features</a><a href="#workflow">Workflow</a><a href="#security">Security</a><a href="app.html#/settings">Settings</a><a href="app.html#/dashboard">Open app</a></div></div>
+  <div class="copy"><span><span class="lb-tag">&lt;LB/&gt; LOKESH B</span> © <span id="yr"></span> All rights reserved.</span><span>AI output can be wrong. Career guidance is advisory only.</span></div>
+</div></footer>
+
+<script src="js/core.js"></script>
+<script src="js/demo-engine.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/landing.js"></script>
+</body>
+</html>
